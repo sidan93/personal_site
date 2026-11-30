@@ -1,6 +1,9 @@
+import ThemeToggle from './ThemeToggle'
+
 export default function IntroCard() {
   return (
     <header className="profile-panel">
+      <div className="profile-theme"><ThemeToggle /></div>
       <div className="profile-copy">
         <p className="eyebrow">Технический руководитель</p>
         <h1>Андрей <strong>Сидоров</strong></h1>

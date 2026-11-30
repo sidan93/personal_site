@@ -65,11 +65,7 @@
   margin: auto;
   padding: 0 clamp(1rem, 3vw, 2.5rem);
 }
-.portfolio-top { display: flex; align-items: center; min-height: 4.7rem; gap: 2rem; }
-.portfolio-wordmark { font: 720 1.62rem/1 var(--font-onest), sans-serif; letter-spacing: -.13em; }
-.portfolio-wordmark span { color: var(--accent); padding-inline: .08em; font-weight: 400; }
-.portfolio-top nav { display: flex; gap: 1.5rem; margin-left: auto; }
-.portfolio-top nav a, .profile-links a:not(.profile-primary) {
+.profile-links a:not(.profile-primary) {
   display: inline-flex; align-items: center; min-height: 2.75rem;
   font-size: .86rem; font-weight: 500; text-underline-offset: .32em;
 }
@@ -219,7 +215,7 @@
   .art-capacity .model-front { transform: translate(calc(var(--open,0) * 8px),calc(var(--open,0) * -24px)); }
   .art-industrian .model-front { transform: translateY(calc(var(--open,0) * -17px)); }
   .project-stage .model-base { transform: translateY(calc(var(--open,0) * 6px)); }
-  .portfolio-top a:hover, .profile-links a:not(.profile-primary):hover, .employer a:hover { color: var(--accent); text-decoration: underline; }
+  .profile-links a:not(.profile-primary):hover, .employer a:hover { color: var(--accent); text-decoration: underline; }
   .theme-control:hover, .flip-trigger:hover { background: var(--panel-ink,var(--accent)); color: var(--surface,var(--bg)); }
   .profile-primary:hover, .project-link:hover { filter: brightness(1.10); text-decoration: underline; text-underline-offset: .25em; }
 }
@@ -230,9 +226,6 @@
 }
 @media (max-width: 660px) {
   .portfolio-shell { padding-inline: .85rem; }
-  .portfolio-top { min-height: 4.1rem; gap: .8rem; }
-  .portfolio-top nav { gap: clamp(.65rem,3.5vw,1.15rem); }
-  .portfolio-top nav a { font-size: .8rem; }
   .theme-control { width: 2.75rem; padding: 0; }
   .theme-control span:last-child { display: none; }
   .profile-panel { display: flex; flex-direction: column; }
@@ -316,3 +309,9 @@
 .note-badge { flex: 0 0 100%; margin: 0; background: var(--capacity); color: var(--capacity-ink); }
 .material-list { display: grid; gap: .68rem; }
 .draft-card-description { margin-top: .32rem; color: var(--text-muted); line-height: 1.4; font-size: .88rem; }
+
+.portfolio-shell > .profile-panel { margin-top: clamp(.85rem, 2.2vw, 1.85rem); }
+.profile-theme { position: absolute; z-index: 3; top: clamp(.75rem, 2vw, 1.5rem); right: clamp(.75rem, 2vw, 1.5rem); }
+@media (max-width: 660px) {
+  .profile-copy > .eyebrow { padding-inline-end: 3.2rem; min-height: 1.5rem; }
+}

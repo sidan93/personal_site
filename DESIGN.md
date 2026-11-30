@@ -52,7 +52,7 @@ tags and dates.
 
 ## Layout
 
-The profile spans the page. The first project card, AI Knowledge OS,
+The profile is the first full-width card, with the theme switch inside its\nupper-right corner and no separate navigation bar. The first project card, AI Knowledge OS,
 has a full-width slot and shares anatomy with the other project cards.
 Two additional large project covers each have their own
 model, description and actions. A narrower biography accompanies the career
