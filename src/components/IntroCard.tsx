@@ -7,7 +7,7 @@ export default function IntroCard() {
       <div className="profile-copy">
         <p className="eyebrow">Технический руководитель</p>
         <h1>Андрей <strong>Сидоров</strong></h1>
-        <p className="profile-subtitle">Инженерные команды, архитектура<br />и внедрение ИИ в VK.</p>
+        <p className="profile-subtitle">Инженерные команды, архитектура<br />и внедрение ИИ.</p>
         <div className="profile-links" aria-label="Контакты">
           <a className="profile-primary" href="/resume/">Резюме <span aria-hidden="true" className="arrow-up-right" /></a>
           <a href="https://github.com/sidan93">GitHub</a>
