@@ -8,7 +8,7 @@
 - [Capacity Framework](https://cp.absidorov.ru/) — планировщик загрузки команд: сравнивает план и доступное время по ролям, показывает узкие места.
 - [Industrian](https://industrian.absidorov.ru/) — браузерная стратегия о городе, который человек развивает вместе со своим ИИ-агентом.
 
-В разделе [«Статьи и наработки»](https://absidorov.ru/#articles) — [черновик о Capacity Framework](https://absidorov.ru/notes/capacity-bottlenecks/) и небольшие проекты, например [Claude Engineering Loop](https://github.com/sidan93/claude-eng-loop).
+В разделе [«Статьи и наработки»](https://absidorov.ru/#articles) — два черновика о Capacity Framework: [часть 1](https://absidorov.ru/notes/capacity-digital-twin/) и [часть 2](https://absidorov.ru/notes/capacity-bottlenecks/) и небольшие проекты, например [Claude Engineering Loop](https://github.com/sidan93/claude-eng-loop).
 
 ## Локальный запуск
 
