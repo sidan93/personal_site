@@ -4,8 +4,8 @@ const materials = [
   {
     id: 'draft-title',
     kind: 'Черновик',
-    meta: 'Capacity Framework',
-    title: 'Цифровой двойник ИТ-производства: как мы построили систему управления в Excel',
+    meta: 'Планирование разработки',
+    title: 'Capacity Framework: как планировать загрузку команд',
     href: '/notes/capacity-digital-twin/',
   },
   {
