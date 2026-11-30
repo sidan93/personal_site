@@ -2,7 +2,6 @@ import IntroCard from '@/components/IntroCard'
 import AboutCard from '@/components/AboutCard'
 import ProjectsSection from '@/components/ProjectsSection'
 import ArticlesSection from '@/components/ArticlesSection'
-import ResumeSection from '@/components/ResumeSection'
 import ExperienceSection from '@/components/ExperienceSection'
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
       </div>
       <div className="reading-band">
         <ArticlesSection />
-        <ResumeSection />
       </div>
     </main>
   )
