@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 355" fill="none">
+<defs>
+<linearGradient id="stage" x1="102" y1="142" x2="414" y2="235" gradientUnits="userSpaceOnUse"><stop stop-color="#B3E7D8"/><stop offset=".65" stop-color="#568B7F"/><stop offset="1" stop-color="#81B8AA"/></linearGradient>
+<linearGradient id="edge" x1="90" y1="204" x2="420" y2="254" gradientUnits="userSpaceOnUse"><stop stop-color="#4D8175"/><stop offset=".56" stop-color="#367164"/><stop offset=".57" stop-color="#1D4840"/><stop offset="1" stop-color="#285A51"/></linearGradient>
+<filter id="shadow" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<ellipse cx="273" cy="272" rx="157" ry="28" fill="#031C17" opacity=".43" filter="url(#shadow)"/>
+<path d="m76 198 177-64 192 65v20l-190 69L76 221z" fill="url(#edge)" stroke="#275B50" stroke-width="2" stroke-linejoin="round"/>
+<path d="m76 198 177-64 192 65-190 70z" fill="url(#stage)" stroke="#C2ECE0" stroke-opacity=".72" stroke-width="2" stroke-linejoin="round"/>
+<path d="m103 201 153 53 160-58m-252-15 151 53m-105-70 153 53m-232 1 155-57m-113 72 155-57m-112 71 153-56" stroke="#DAF4EC" stroke-opacity=".25"/>
+<path d="m100 217 25 8m275 8 26-9M177 244l33 12" stroke="#A3DFCC" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+</svg>

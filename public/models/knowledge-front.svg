@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 355" fill="none">
+<defs>
+<linearGradient id="cover" x1="155" y1="88" x2="357" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#E3F6E8"/><stop offset=".58" stop-color="#9BD4BD"/><stop offset="1" stop-color="#61A592"/></linearGradient>
+<linearGradient id="pages" x1="165" y1="120" x2="346" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#F1F8EC"/><stop offset="1" stop-color="#A8CBB8"/></linearGradient>
+<filter id="blur" x="-35%" y="-80%" width="170%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<g id="book" stroke-linejoin="round">
+<path d="m143 117 120-43 124 44v23l-122 45-122-44z" fill="#3B7968" stroke="#225E52" stroke-width="3"/>
+<path d="m147 123 118 42 118-43v15l-118 44-118-42z" fill="url(#pages)" stroke="#397E6D" stroke-width="1.5"/>
+<path d="m152 129 113 40 113-41m-226 6 113 40 113-41" stroke="#527F6C" opacity=".34"/>
+<path d="m142 117 121-44 124 44-122 45z" fill="url(#cover)" stroke="#D9F5E9" stroke-width="2"/>
+<path d="m156 117 108-38 102 38-101 36z" stroke="#4C8979" opacity=".45"/>
+</g>
+</defs>
+<path d="m135 206 114-47 148 55-123 42z" fill="#12423A" opacity=".48" filter="url(#blur)"/>
+<use href="#book" x="-7" y="51"/>
+<use href="#book" x="7" y="29"/>
+<use href="#book" x="-9" y="7"/>
+<path d="m194 125 50-18 34 12 39-14m-39 14 17 6" stroke="#2C7769" stroke-width="2.1" stroke-linecap="round"/>
+<g fill="#DBF6E9" stroke="#347C6E" stroke-width="2"><circle cx="194" cy="125" r="4"/><circle cx="244" cy="107" r="5"/><circle cx="278" cy="119" r="6"/><circle cx="317" cy="105" r="4"/><circle cx="295" cy="125" r="4"/></g>
+<path d="m300 150 16-6v24l-7-4-9 9z" fill="#27685E" stroke="#95D8C2" stroke-width="1"/>
+</svg>

@@ -1,5 +1,5 @@
 export interface Project {
-  id: 'capacity' | 'industrian'
+  id: 'knowledge' | 'capacity' | 'industrian'
   title: string
   category: string
   description: string
@@ -9,6 +9,15 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'knowledge',
+    title: 'AI Knowledge OS',
+    category: 'Практическая база знаний',
+    description: 'Руководства по ИИ для разработчиков: как работать с агентами, выбирать инструменты, проверять результаты и внедрять ИИ в командную разработку.',
+    details: 'База связывает справочные материалы, разборы и рабочие примеры. Можно начать с основ Codex и Claude, а затем перейти к автоматизации, проверке работы агентов и собственным сценариям.',
+    tags: ['AI Engineering', 'Agents', 'Workflows'],
+    link: { label: 'Открыть базу знаний', url: 'https://ai.absidorov.ru/' },
+  },
   {
     id: 'capacity',
     title: 'Capacity Framework',

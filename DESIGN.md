@@ -52,16 +52,18 @@ tags and dates.
 
 ## Layout
 
-The profile spans the page, followed by a featured link to AI Knowledge OS.
-Two large project covers each have their own
+The profile spans the page. The first project card, AI Knowledge OS,
+has a full-width slot and shares anatomy with the other project cards.
+Two additional large project covers each have their own
 model, description and actions. A narrower biography accompanies the career
 history. At 660px and below, the panels stack in reading order. Keep every
 project title and action visible without hovering.
 
 ## Elevation & Depth
 
-Each shown project illustration in `public/models` has two transparent, aligned WebP
-layers from an original 3D scene. Directional light, bevels and fixed shadows
+Each project illustration in `public/models` has two transparent, aligned
+layers; the knowledge base uses an original layered SVG illustration and the
+other models use rendered WebP layers. Directional light, bevels and fixed shadows
 establish volume at rest. Pointer hover lifts tasks off the planning board and raises the industrial
 district above its streets. The typographic profile does not animate. Keyboard focus inside each panel also highlights it.
 Reduced motion keeps both layers in their assembled position.
@@ -78,5 +80,6 @@ surfaces for the résumé, articles and longer career history.
 technology. Project detail buttons switch the description in a reserved
 space and expose their state through `aria-expanded`. Only the current
 description is announced. Capacity links to its planner. Industrian links to its site and opens its details in place. Unfinished writing
-is separated from published articles under «В работе» and clearly labeled. The résumé and homepage share career data. Preserve
+is shown under «В работе» and clearly labeled. The portfolio article section
+features only Andrei’s own materials. The résumé and homepage share career data. Preserve
 theme persistence and opt-in analytics.
