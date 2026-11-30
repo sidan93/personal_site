@@ -21,8 +21,12 @@ export default function ArticlesSection() {
                 </span>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="font-code text-xs" style={{ color: 'var(--text-muted)' }}>{article.source}</span>
-                  <span style={{ color: 'var(--border)' }}>·</span>
-                  <span className="font-code text-xs" style={{ color: 'var(--text-muted)' }}>{article.date}</span>
+                  {article.date && (
+                    <>
+                      <span aria-hidden="true" style={{ color: 'var(--border)' }}>·</span>
+                      <span className="font-code text-xs text-[var(--text-muted)]">{article.date}</span>
+                    </>
+                  )}
                 </div>
               </div>
               <span className="ml-4 transition-colors" style={{ color: 'var(--text-muted)' }}>→</span>

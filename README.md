@@ -1,6 +1,7 @@
 # absidorov.ru — Personal Site
 
-Personal portfolio of Andrei Sidorov, backend developer.
+Personal portfolio of Andrei Sidorov: engineering leadership, architecture,
+AI enablement and independent projects.
 
 🌐 **[absidorov.ru](https://absidorov.ru)** — this site  
 🤖 **[ai.absidorov.ru](https://ai.absidorov.ru)** — AI projects & notes

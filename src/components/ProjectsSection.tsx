@@ -1,61 +1,30 @@
-'use client'
-
-import FlipCard from './FlipCard'
 import { projects } from '@/data/projects'
 
 export default function ProjectsSection() {
   return (
-    <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 card-elevated">
-      <h2 className="font-code text-xs font-medium uppercase tracking-widest mb-5" style={{ color: 'var(--text-muted)' }}>
+    <section aria-labelledby="projects-title" className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 card-elevated">
+      <h2 id="projects-title" className="font-code text-xs font-medium uppercase tracking-widest mb-5 text-[var(--text-muted)]">
         Проекты
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {projects.map((project) => (
-          <div key={project.title} className="h-48">
-            <FlipCard
-              front={
-                <div className="h-full bg-[var(--card-2)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between cursor-pointer hover:border-[var(--accent)] card-inner">
-                  <div>
-                    <h3 className="font-heading font-semibold mb-1.5" style={{ color: 'var(--text)' }}>
-                      {project.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.map((tech) => (
-                      <span key={tech} className="font-code px-2 py-0.5 rounded text-xs bg-[var(--tag-bg)]" style={{ color: 'var(--tag-text)' }}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              }
-              back={
-                <div className="h-full rounded-xl p-4 flex flex-col justify-between" style={{ background: 'var(--accent)' }}>
-                  <p className="text-sm text-white/90 leading-relaxed">
-                    {project.details}
-                  </p>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-block px-4 py-2 bg-white rounded-lg text-sm font-medium hover:bg-white/90 transition-colors text-center font-heading"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    Открыть на GitHub →
-                  </a>
-                </div>
-              }
-            />
-          </div>
+          <article key={project.title} className="flex min-w-0 flex-col bg-[var(--card-2)] border border-[var(--border)] rounded-xl p-4 card-inner">
+            <p className="font-code text-xs text-[var(--text-muted)] mb-2">{project.category}</p>
+            <h3 className="font-heading text-lg font-semibold mb-2">{project.title}</h3>
+            <p className="text-sm leading-relaxed text-[var(--text-muted)] mb-4">{project.description}</p>
+            <ul className="flex flex-wrap gap-1.5 mt-auto">
+              {project.tags.map((tag) => (
+                <li key={tag} className="font-code px-2 py-0.5 rounded text-xs bg-[var(--tag-bg)] text-[var(--tag-text)]">{tag}</li>
+              ))}
+            </ul>
+            {project.link && (
+              <a href={project.link.url} className="portfolio-link mt-3 inline-flex min-h-11 self-start items-center gap-2 font-heading font-semibold text-sm">
+                {project.link.label} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </article>
         ))}
       </div>
-      <p className="font-code text-xs mt-4 text-center" style={{ color: 'var(--text-muted)' }}>
-        нажми, чтобы перевернуть
-      </p>
-    </div>
+    </section>
   )
 }
