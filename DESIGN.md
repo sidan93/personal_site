@@ -70,10 +70,12 @@ their existing smaller or pill shapes.
 
 Reuse the existing portfolio cards, links, theme toggle and cookie banner.
 Theme switching must persist across reloads. No design-selection control remains.
+Project cards expand with their content. The shared experience timeline is used
+on the homepage and on the linkable résumé page.
 
 ## Do's and Don'ts
 
 - Preserve Bento's existing palette and card composition on desktop and mobile.
 - Check both themes and previously saved non-Bento preferences.
 - Do not add alternate designs or restore the design selector.
-- Do not change content or unrelated interactions for this fix.
+- Keep career history and project links visible without flipping cards.

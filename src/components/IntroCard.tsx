@@ -13,7 +13,7 @@ export default function IntroCard() {
             </div>
           </div>
           <div>
-            <p className="font-code text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)' }}>Привет, заходи!</p>
+            <p className="font-code text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)' }}>Портфолио</p>
             <h1 className="font-heading text-3xl font-bold leading-tight" style={{ color: 'var(--text)' }}>Андрей Сидоров</h1>
           </div>
         </div>
@@ -22,7 +22,7 @@ export default function IntroCard() {
 
       {/* Role tags */}
       <div className="flex flex-wrap gap-2 mb-5">
-        {['CTO', 'Team Lead'].map((tag) => (
+        {['Engineering Leadership', 'AI Enablement'].map((tag) => (
           <span key={tag} className="font-code px-2.5 py-1 rounded-md text-xs border border-[var(--border)] bg-[var(--tag-bg)]" style={{ color: 'var(--tag-text)' }}>
             {tag}
           </span>
@@ -45,6 +45,9 @@ export default function IntroCard() {
           className="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
           style={{ color: 'var(--text-muted)' }}>
           LinkedIn
+        </a>
+        <a href="/resume/" className="portfolio-link inline-flex min-h-10 items-center px-2 text-sm font-medium">
+          Резюме
         </a>
       </div>
     </div>

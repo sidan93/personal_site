@@ -1,24 +1,23 @@
 export interface Project {
   title: string
+  category: string
   description: string
-  stack: string[]
-  url: string
-  details: string
+  tags: string[]
+  link?: { label: string; url: string }
 }
 
 export const projects: Project[] = [
   {
-    title: 'Проект один',
-    description: 'Короткое описание проекта — что делает и зачем.',
-    stack: ['TypeScript', 'React', 'Node.js'],
-    url: 'https://github.com/sidan93/project-one',
-    details: 'Подробное описание на обороте карточки. Какую задачу решает, что было интересно в реализации.',
+    title: 'Capacity Framework',
+    category: 'Инструмент для команд',
+    description: 'Планировщик загрузки команд разработки. Помогает сопоставить объём работ с доступным временем, найти узкие места и увидеть эффект от изменения состава команды.',
+    tags: ['Планирование', 'Инженерное управление'],
+    link: { label: 'Открыть планировщик', url: 'https://cp.absidorov.ru/' },
   },
   {
-    title: 'Проект два',
-    description: 'Короткое описание проекта — что делает и зачем.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL'],
-    url: 'https://github.com/sidan93/project-two',
-    details: 'Подробное описание на обороте карточки.',
+    title: 'Industrian',
+    category: 'Игра в разработке',
+    description: 'Браузерная экономическая стратегия на общей карте. Игроки строят города, налаживают производство и торгуют с соседями. Управление городом можно делегировать своему ИИ-агенту.',
+    tags: ['Градострой', 'Симуляция', 'MCP'],
   },
 ]

@@ -8,8 +8,8 @@ const onest = Onest({ subsets: ['latin', 'cyrillic'], variable: '--font-onest', 
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', weight: ['400', '500'] })
 
 export const metadata: Metadata = {
-  title: 'Your Name — Developer',
-  description: 'Personal portfolio',
+  title: 'Андрей Сидоров | Техническое руководство и ИИ',
+  description: 'Портфолио Андрея Сидорова: инженерные команды, архитектура, внедрение ИИ и собственные проекты.',
 }
 
 export default function RootLayout({

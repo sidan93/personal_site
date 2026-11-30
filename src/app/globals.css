@@ -127,3 +127,23 @@
   }
 
 }
+
+@layer utilities {
+  .portfolio-link {
+    color: var(--tag-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .portfolio-link:focus-visible {
+    outline: 2px solid var(--tag-text);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-animate { animation: none; }
+  .card-elevated, .card-inner { transition: none; }
+  .card-elevated:hover, .card-inner:hover { transform: none; }
+}
