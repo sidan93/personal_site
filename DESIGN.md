@@ -31,8 +31,8 @@ components:
 ## Overview
 
 An engineering portfolio for readers evaluating Andrei Sidorov’s work.
-Open with his name, role and an original machined Cyrillic С. Two physical
-models introduce his projects: a milled schedule for Capacity Framework and
+Open with his name and role, next to a quiet typographic index with English
+discipline tags. Two physical models introduce his projects: a milled schedule for Capacity Framework and
 a small factory district for Industrian. Each is an illustration, with no
 implied product metrics. The reference informed the scale of independent
 cards and their response to a pointer.
@@ -52,24 +52,24 @@ tags and dates.
 
 ## Layout
 
-The profile spans the page. Two large project covers each have their own
+The profile spans the page, followed by a featured link to AI Knowledge OS.
+Two large project covers each have their own
 model, description and actions. A narrower biography accompanies the career
 history. At 660px and below, the panels stack in reading order. Keep every
 project title and action visible without hovering.
 
 ## Elevation & Depth
 
-Each illustration in `public/models` has two transparent, aligned WebP
+Each shown project illustration in `public/models` has two transparent, aligned WebP
 layers from an original 3D scene. Directional light, bevels and fixed shadows
-establish volume at rest. Pointer hover separates the profile along its
-axis, lifts tasks off the planning board and raises the industrial district
-above its streets. Keyboard focus inside each panel also highlights it.
+establish volume at rest. Pointer hover lifts tasks off the planning board and raises the industrial
+district above its streets. The typographic profile does not animate. Keyboard focus inside each panel also highlights it.
 Reduced motion keeps both layers in their assembled position.
 
 ## Shapes
 
 Rounded outer plates, smaller action corners, a fine surface edge and a
-subtle drafting grid connect the three subjects. Use quieter reading
+subtle drafting grid give the project cards visual continuity. Use quieter reading
 surfaces for the résumé, articles and longer career history.
 
 ## Components
@@ -77,6 +77,6 @@ surfaces for the résumé, articles and longer career history.
 `AssemblyArt` owns the decorative layers and hides them from assistive
 technology. Project detail buttons switch the description in a reserved
 space and expose their state through `aria-expanded`. Only the current
-description is announced. Capacity links to its planner. Industrian opens
-its details in place. The résumé and homepage share career data. Preserve
+description is announced. Capacity links to its planner. Industrian links to its site and opens its details in place. Unfinished writing
+is separated from published articles under «В работе» and clearly labeled. The résumé and homepage share career data. Preserve
 theme persistence and opt-in analytics.

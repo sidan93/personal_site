@@ -1,5 +1,3 @@
-import AssemblyArt from './AssemblyArt'
-
 export default function IntroCard() {
   return (
     <header className="profile-panel">
@@ -14,7 +12,13 @@ export default function IntroCard() {
           <a href="https://linkedin.com/in/absidorov">LinkedIn</a>
         </div>
       </div>
-      <AssemblyArt subject="assembly" />
+      <div className="profile-topics">
+        <ul aria-label="Направления работы" lang="en">
+          <li>Engineering Leadership</li>
+          <li>System Architecture</li>
+          <li>AI Enablement</li>
+        </ul>
+      </div>
     </header>
   )
 }

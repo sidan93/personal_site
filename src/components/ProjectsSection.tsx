@@ -17,7 +17,7 @@ export default function ProjectsSection() {
               <AssemblyArt subject={project.id} />
             </div>
             <div className="project-copy">
-              <ul className="project-tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              <ul className="project-tags" lang="en">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
               <FlipCard label={project.title} front={project.description} back={project.details}>
                 {project.link && <a className="project-link" href={project.link.url}>{project.link.label} <span aria-hidden="true" className="arrow-up-right" /></a>}
               </FlipCard>

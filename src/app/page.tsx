@@ -5,6 +5,7 @@ import ArticlesSection from '@/components/ArticlesSection'
 import ResumeSection from '@/components/ResumeSection'
 import ExperienceSection from '@/components/ExperienceSection'
 import ThemeToggle from '@/components/ThemeToggle'
+import KnowledgeFeature from '@/components/KnowledgeFeature'
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <ThemeToggle />
       </div>
       <IntroCard />
+      <KnowledgeFeature />
       <ProjectsSection />
       <div className="career-band">
         <AboutCard />
