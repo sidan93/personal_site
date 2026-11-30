@@ -2,18 +2,11 @@ import Link from 'next/link'
 
 const materials = [
   {
-    id: 'capacity-part-one',
-    kind: 'Черновик',
-    meta: 'Capacity Framework · Часть 1',
-    title: 'Цифровой двойник ИТ-производства: как мы построили систему управления в Excel',
-    href: '/notes/capacity-digital-twin/',
-  },
-  {
     id: 'draft-title',
     kind: 'Черновик',
-    meta: 'Capacity Framework · Часть 2',
-    title: 'Почему релиз стоит, когда у бэкенда есть время',
-    href: '/notes/capacity-bottlenecks/',
+    meta: 'Capacity Framework',
+    title: 'Цифровой двойник ИТ-производства: как мы построили систему управления в Excel',
+    href: '/notes/capacity-digital-twin/',
   },
   {
     id: 'claude-engineering-loop',
