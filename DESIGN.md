@@ -33,7 +33,7 @@ components:
 An engineering portfolio for readers evaluating Andrei Sidorov’s work.
 Open with his name and role, next to a quiet typographic index with English
 discipline tags. Two physical models introduce his projects: a milled schedule for Capacity Framework and
-a small factory district for Industrian. Each is an illustration, with no
+a riverside settlement with timber houses and the city Heart for Industrian. Each is an illustration, with no
 implied product metrics. The reference informed the scale of independent
 cards and their response to a pointer.
 
@@ -64,8 +64,7 @@ project title and action visible without hovering.
 Each project illustration in `public/models` has two transparent, aligned
 layers; the knowledge base uses an original layered SVG illustration and the
 other models use rendered WebP layers. Directional light, bevels and fixed shadows
-establish volume at rest. Pointer hover lifts tasks off the planning board and raises the industrial
-district above its streets. The typographic profile does not animate. Keyboard focus inside each panel also highlights it.
+establish volume at rest. Pointer hover lifts tasks off the planning board and raises the riverside settlement above its terrain. The typographic profile does not animate. Keyboard focus inside each panel also highlights it.
 Reduced motion keeps both layers in their assembled position.
 
 ## Shapes
@@ -80,6 +79,6 @@ surfaces for the résumé, articles and longer career history.
 technology. Project detail buttons switch the description in a reserved
 space and expose their state through `aria-expanded`. Only the current
 description is announced. Capacity links to its planner. Industrian links to its site and opens its details in place. Unfinished writing
-is shown under «В работе» and clearly labeled. The portfolio article section
+uses a compact full-width card with a visible «Черновик» label. The portfolio article section
 features only Andrei’s own materials. The résumé and homepage share career data. Preserve
 theme persistence and opt-in analytics.

@@ -14,7 +14,7 @@ export default function Home() {
         <nav aria-label="Разделы сайта">
           <a href="#projects-title">Проекты</a>
           <a href="#experience-title">Опыт</a>
-          <a href="#articles">Статьи</a>
+          <a href="#articles">Материалы</a>
         </nav>
         <ThemeToggle />
       </div>

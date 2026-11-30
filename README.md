@@ -1,21 +1,24 @@
-# absidorov.ru — Personal Site
+# Андрей Сидоров · Портфолио
 
-Personal portfolio of Andrei Sidorov: engineering leadership, architecture,
-AI enablement and independent projects.
+[absidorov.ru](https://absidorov.ru/) — мой сайт о техническом руководстве, развитии продуктов и внедрении ИИ в инженерных командах. На сайте собраны [опыт и резюме](https://absidorov.ru/resume/), проекты и авторские материалы.
 
-🌐 **[absidorov.ru](https://absidorov.ru)** — this site  
-🤖 **[ai.absidorov.ru](https://ai.absidorov.ru)** — AI projects & notes
+## Проекты
 
-## Stack
+- [AI Knowledge OS](https://ai.absidorov.ru/) — практическая база знаний об ИИ-агентах, инструментах и автоматизации разработки.
+- [Capacity Framework](https://cp.absidorov.ru/) — планировщик загрузки команд: сравнивает план и доступное время по ролям, показывает узкие места.
+- [Industrian](https://industrian.absidorov.ru/) — браузерная стратегия о городе, который человек развивает вместе со своим ИИ-агентом.
 
-- [Next.js 14](https://nextjs.org) — static export
-- [Tailwind CSS](https://tailwindcss.com)
-- Deployed via GitHub Pages
+В разделе [«Статьи и наработки»](https://absidorov.ru/#articles) — [черновик о Capacity Framework](https://absidorov.ru/notes/capacity-bottlenecks/) и небольшие проекты, например [Claude Engineering Loop](https://github.com/sidan93/claude-eng-loop).
 
-## Design
+## Локальный запуск
 
-The site uses a single Bento design with light and dark themes.
+Сайт использует Next.js и Tailwind CSS. Версия Node.js указана в [`.nvmrc`](.nvmrc).
 
-## License
+```sh
+npm ci
+npm run dev
+```
 
-[MIT](./LICENSE)
+Откройте `http://localhost:3000`. Команды проверки: `npm run lint` и `npm run build`. Сборка создаёт статические файлы в `out/`; GitHub Pages публикует их после пуша в `main`.
+
+Лицензия: [MIT](LICENSE).

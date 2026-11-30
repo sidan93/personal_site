@@ -12,7 +12,7 @@ export default function CapacityBottlenecks() {
       <Link href="/#draft-title" className="portfolio-link note-back">← К материалам</Link>
       <article className="portfolio-panel">
         <header>
-          <div className="note-meta"><span className="note-badge">Черновик</span> Capacity Framework · Часть 2</div>
+          <div className="note-meta"><span className="note-badge">Черновик</span><span>Capacity Framework · Часть 2</span></div>
           <h1>Почему релиз стоит, когда у бэкенда есть время</h1>
         </header>
         <div className="note-body">
