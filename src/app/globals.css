@@ -71,8 +71,10 @@
 }
 .theme-control {
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-  border: 1px solid var(--border); border-radius: 2rem; min-height: 2.75rem; padding: 0 .9rem;
-  background: var(--card); font-size: .78rem; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--profile-edge) 80%, var(--accent));
+  border-radius: 2rem; min-height: 2.75rem; padding: 0 .9rem;
+  background: color-mix(in srgb, var(--profile-light) 35%, transparent);
+  color: var(--accent); font-size: .78rem; cursor: pointer;
 }
 .theme-control span:first-child { font-size: 1.1rem; }
 .profile-panel, .project-panel, .portfolio-panel {
@@ -216,7 +218,11 @@
   .art-industrian .model-front { transform: translateY(calc(var(--open,0) * -17px)); }
   .project-stage .model-base { transform: translateY(calc(var(--open,0) * 6px)); }
   .profile-links a:not(.profile-primary):hover, .employer a:hover { color: var(--accent); text-decoration: underline; }
-  .theme-control:hover, .flip-trigger:hover { background: var(--panel-ink,var(--accent)); color: var(--surface,var(--bg)); }
+  .theme-control:hover {
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border-color: var(--accent);
+  }
+  .flip-trigger:hover { background: var(--panel-ink,var(--accent)); color: var(--surface,var(--bg)); }
   .profile-primary:hover, .project-link:hover { filter: brightness(1.10); text-decoration: underline; text-underline-offset: .25em; }
 }
 @media (max-width: 800px) {
