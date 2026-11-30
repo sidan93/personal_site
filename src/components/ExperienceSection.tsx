@@ -8,7 +8,7 @@ export default function ExperienceSection() {
         <article key={job.company} className="career-entry">
           <div className="employer"><h3><a href={job.url}>{job.company} <span aria-hidden="true" className="arrow-up-right" /></a></h3><span>{job.period}</span></div>
           <p className="career-role">{job.role}</p>
-          <ul>{job.highlights.map(highlight => (
+          <ul className={job.company === 'VK' ? 'career-milestones' : undefined}>{job.highlights.map(highlight => (
             <li key={highlight.label}><h4>{highlight.label}</h4><p>{highlight.text}</p></li>
           ))}</ul>
         </article>
