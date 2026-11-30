@@ -73,7 +73,7 @@ export default function CookieBanner() {
         style={{
           background: 'var(--card)',
           borderColor: 'var(--border)',
-          boxShadow: 'var(--shadow-card)',
+          boxShadow: 'var(--shadow)',
           color: 'var(--text)',
         }}
       >
@@ -100,8 +100,8 @@ export default function CookieBanner() {
           </button>
           <button
             onClick={handleAccept}
-            className="px-4 py-2 rounded-lg text-sm font-medium text-white transition-opacity hover:opacity-85"
-            style={{ background: 'var(--accent)' }}
+            className="px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-85"
+            style={{ background: 'var(--accent)', color: 'var(--card)' }}
           >
             Принять
           </button>

@@ -1,14 +1,14 @@
 ---
 version: alpha
 name: absidorov.ru
-description: Personal developer portfolio in a single Bento design.
+description: Russian engineering portfolio with an editorial studio Bento.
 colors:
-  primary: "#6366F1"
-  background: "#FAFAF8"
-  text: "#111111"
-  primary-dark: "#818CF8"
-  background-dark: "#111113"
-  text-dark: "#F0F0F8"
+  primary: "#00657D"
+  background: "#E8EFF5"
+  text: "#142536"
+  primary-dark: "#78E2F4"
+  background-dark: "#080E1A"
+  text-dark: "#EDF4FA"
 typography:
   sans:
     fontFamily: "Inter, sans-serif"
@@ -17,65 +17,60 @@ typography:
   mono:
     fontFamily: "JetBrains Mono, monospace"
 rounded:
-  card: "1rem"
+  card: "1.4rem"
 spacing:
-  page-max: "56rem"
-  card-gap: "1.25rem"
+  page-max: "72rem"
+  card-gap: "1rem"
 components:
   card:
-    rounded: "1rem"
+    rounded: "1.4rem"
 ---
 
 # Portfolio design
 
 ## Overview
 
-A Russian-language portfolio for visitors evaluating Andrei Sidorov's experience,
-projects and articles. The signature is a compact Bento grid of translucent cards.
-The user selected Bento as the only design; the former design selector is removed.
-Keep the established light/dark theme toggle and content.
-
-Runtime tokens in `src/app/globals.css` are canonical. The colors above mirror
-`--accent`, `--bg` and `--text` in `:root` and `.dark`; this document does not generate CSS.
-Fonts are loaded in `src/app/layout.tsx`, and their role utilities live in globals.css.
+A portfolio for readers evaluating Andrei Sidorov’s engineering work. The
+[reference](https://bricohen.com/) informs the composition: tinted studio
+surfaces, a two-panel introduction and full-width project stories with
+monospace insets. Do not reproduce the reference’s assets, intro sequence,
+audio or decorative console status. Charts and map lines are original
+illustrations, not product screenshots or measured results.
 
 ## Colors
 
-Light surfaces use soft white and indigo; dark surfaces use charcoal and violet.
-Both themes retain the same content hierarchy. Old `designVariant` preferences
-must never change the palette. Bento must render before client hydration.
+The canonical tokens are `:root` and `.dark` in `src/app/globals.css`.
+Default dark is navy/cyan; the companion light theme is blue paper/ink.
+Magenta marks Capacity Framework, amber marks Industrian; their header
+labels and titles carry the same distinction for readers not using color.
 
 ## Typography
 
-Use Onest for headings, Inter for body content and JetBrains Mono for compact
-technical labels. Preserve Latin and Cyrillic support and existing font weights.
+Onest for headings, Inter for reading, JetBrains Mono for small labels.
+Keep the loaded Russian and Latin families and allow long titles to wrap.
 
 ## Layout
 
-The page is capped at 56rem with 1rem horizontal padding and 1.25rem card gaps.
-The grid changes from one to two columns at the existing Tailwind `md` breakpoint.
-Removing the selector also removes its wrapper and unused space.
+A 72rem page with 1rem gutters and gaps. Profile and introduction are
+parallel on desktop; project showcases and career details take full width.
+At 680px and below, the grid and showcases stack in source order.
 
 ## Elevation & Depth
 
-Retain the existing glass treatment, subtle background glow, grain and card shadows.
-Dark glass uses the original Bento tint, not the old default design's tint.
+Use colored radial ambience and restrained shadows; links do not move
+on hover. Project details flip only on explicit button activation and
+switch instantly with reduced motion.
 
 ## Shapes
 
-Major cards retain their existing 1rem rounded corners; tags and actions keep
-their existing smaller or pill shapes.
+Home panels use a 1.4rem radius; use smaller corners for nested figures,
+tags and buttons.
 
 ## Components
 
-Reuse the existing portfolio cards, links, theme toggle and cookie banner.
-Theme switching must persist across reloads. No design-selection control remains.
-Project cards expand with their content. The shared experience timeline is used
-on the homepage and on the linkable résumé page.
-
-## Do's and Don'ts
-
-- Preserve Bento's existing palette and card composition on desktop and mobile.
-- Check both themes and previously saved non-Bento preferences.
-- Do not add alternate designs or restore the design selector.
-- Keep career history and project links visible without flipping cards.
+Project titles, tags and links stay outside the flipping description.
+The button has a project-specific accessible label and aria-expanded;
+only the visible description is exposed to assistive technology.
+Resume and project links stay reachable without opening a card.
+The light/dark preference persists. The homepage and résumé share career
+history; do not introduce an alternate design selector.

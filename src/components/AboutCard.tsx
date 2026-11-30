@@ -1,13 +1,13 @@
 export default function AboutCard() {
   return (
-    <section className="h-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 card-elevated">
-      <h2 className="font-code text-xs font-medium uppercase tracking-widest mb-4 text-[var(--text-muted)]">О себе</h2>
-      <p className="leading-relaxed mb-3 text-sm">
-        В разработке с 2013 года. Собираю инженерные команды, отвечаю за архитектуру и помогаю доводить изменения до пользователей.
-      </p>
-      <p className="leading-relaxed text-sm text-[var(--text-muted)]">
-        Сейчас занимаюсь внедрением ИИ в разработку: общим контекстом для агентов, командными инструментами и сценариями поддержки.
-      </p>
+    <section className="portfolio-panel focus-panel" aria-labelledby="focus-title">
+      <p className="portfolio-kicker"><span aria-hidden="true" />О себе</p>
+      <h2 id="focus-title">От архитектуры до релиза</h2>
+      <p>В разработке с 2013 года. Собираю инженерные команды, отвечаю за архитектуру и помогаю доводить изменения до пользователей.</p>
+      <ul className="focus-list">
+        <li><strong>35+</strong><span>человек в кросс-функциональной команде People Hub на пике</span></li>
+        <li><strong>~100</strong><span>человек в инженерном юните, для которого выстроил инфраструктуру работы с ИИ</span></li>
+      </ul>
     </section>
   )
 }

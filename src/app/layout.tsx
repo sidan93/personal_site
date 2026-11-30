@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ru" className="cards-glass" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -26,8 +26,7 @@ export default function RootLayout({
               (function() {
                 var el = document.documentElement;
                 var stored = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (stored === 'dark' || (!stored && prefersDark)) el.classList.add('dark');
+                if (stored !== 'light') el.classList.add('dark');
               })();
             `,
           }}
@@ -36,7 +35,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${onest.variable} ${jetbrains.variable} font-[var(--font-inter)] bg-[var(--bg)] text-[var(--text)] min-h-screen transition-colors duration-300`}>
         {children}
         <CookieBanner />
-        <footer className="text-center text-sm text-gray-400 py-6 mt-8">
+        <footer className="text-center text-sm text-[var(--text-muted)] py-6 mt-8">
           <a href="https://ai.absidorov.ru/Политика-конфиденциальности" className="hover:underline">
             Политика конфиденциальности
           </a>

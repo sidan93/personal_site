@@ -7,22 +7,20 @@ import ExperienceSection from '@/components/ExperienceSection'
 
 export default function Home() {
   return (
-    <main className="max-w-4xl mx-auto px-4 py-12">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-        <div className="card-animate" style={{ animationDelay: '0ms' }}>
-          <IntroCard />
-        </div>
-        <div className="card-animate" style={{ animationDelay: '80ms' }}>
-          <AboutCard />
-        </div>
+    <main className="portfolio-shell">
+      <div className="portfolio-top">
+        <a href="/" className="portfolio-wordmark" aria-label="Андрей Сидоров, главная">А<span>/</span>С</a>
+        <nav aria-label="Разделы сайта">
+          <a href="#projects-title">Проекты</a>
+          <a href="#experience">Опыт</a>
+          <a href="/resume/">Резюме</a>
+        </nav>
       </div>
-      <div className="mb-5 card-animate" style={{ animationDelay: '160ms' }}>
-        <ExperienceSection />
-      </div>
-      <div className="mb-5 card-animate" style={{ animationDelay: '240ms' }}>
-        <ProjectsSection />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 card-animate" style={{ animationDelay: '320ms' }}>
+      <div className="portfolio-grid">
+        <IntroCard />
+        <AboutCard />
+        <div className="portfolio-wide" id="projects"><ProjectsSection /></div>
+        <div className="portfolio-wide"><ExperienceSection /></div>
         <ArticlesSection />
         <ResumeSection />
       </div>

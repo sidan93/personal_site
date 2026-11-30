@@ -7,8 +7,7 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const stored = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const isDark = stored === 'dark' || (!stored && prefersDark)
+    const isDark = stored !== 'light'
     setDark(isDark)
     document.documentElement.classList.toggle('dark', isDark)
   }, [])
@@ -23,13 +22,13 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="font-code flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs
-        border border-[var(--border)] text-[var(--text-muted)]
-        hover:border-[var(--accent)] hover:text-[var(--text)] transition-colors"
-      aria-label="Toggle theme"
+      type="button"
+      className="theme-control"
+      aria-label="Тёмная тема"
+      aria-pressed={dark}
     >
-      <span style={{ color: 'var(--accent)' }}>{dark ? '◑' : '◐'}</span>
-      <span>{dark ? 'LIGHT' : 'DARK'}</span>
+      <span aria-hidden="true">{dark ? '☾' : '☀'}</span>
+      <span>Тема</span>
     </button>
   )
 }
