@@ -1,14 +1,14 @@
 ---
 version: alpha
 name: absidorov.ru
-description: Russian engineering portfolio with an editorial studio Bento.
+description: An engineering portfolio illustrated with original exploded assemblies.
 colors:
-  primary: "#00657D"
-  background: "#E8EFF5"
-  text: "#142536"
-  primary-dark: "#78E2F4"
-  background-dark: "#080E1A"
-  text-dark: "#EDF4FA"
+  primary: "#076C55"
+  background: "#E8EDEA"
+  text: "#192823"
+  primary-dark: "#A5EBCE"
+  background-dark: "#101515"
+  text-dark: "#F1F7F3"
 typography:
   sans:
     fontFamily: "Inter, sans-serif"
@@ -17,60 +17,66 @@ typography:
   mono:
     fontFamily: "JetBrains Mono, monospace"
 rounded:
-  card: "1.4rem"
+  card: "1.35rem"
 spacing:
-  page-max: "72rem"
-  card-gap: "1rem"
+  page-max: "79rem"
+  card-gap: "clamp(.9rem, 1.6vw, 1.45rem)"
 components:
   card:
-    rounded: "1.4rem"
+    rounded: "1.35rem"
 ---
 
 # Portfolio design
 
 ## Overview
 
-A portfolio for readers evaluating Andrei Sidorov’s engineering work. The
-[reference](https://bricohen.com/) informs the composition: tinted studio
-surfaces, a two-panel introduction and full-width project stories with
-monospace insets. Do not reproduce the reference’s assets, intro sequence,
-audio or decorative console status. Charts and map lines are original
-illustrations, not product screenshots or measured results.
+An engineering portfolio for readers evaluating Andrei Sidorov’s work.
+Open with his name, role and an original machined Cyrillic С. Two physical
+models introduce his projects: a milled schedule for Capacity Framework and
+a small factory district for Industrian. Each is an illustration, with no
+implied product metrics. The reference informed the scale of independent
+cards and their response to a pointer.
 
 ## Colors
 
-The canonical tokens are `:root` and `.dark` in `src/app/globals.css`.
-Default dark is navy/cyan; the companion light theme is blue paper/ink.
-Magenta marks Capacity Framework, amber marks Industrian; their header
-labels and titles carry the same distinction for readers not using color.
+The palette lives in `:root` and `.dark` in `src/app/globals.css`.
+The default is charcoal with a petrol-green profile. The pale companion
+theme uses sage and dark ink. Lavender identifies the planning tool and
+copper identifies the game. Both projects carry a visible category and title.
 
 ## Typography
 
-Onest for headings, Inter for reading, JetBrains Mono for small labels.
-Keep the loaded Russian and Latin families and allow long titles to wrap.
+Onest sets the large two-line name and section titles. Inter carries the
+Russian body copy. JetBrains Mono is reserved for short categories, project
+tags and dates.
 
 ## Layout
 
-A 72rem page with 1rem gutters and gaps. Profile and introduction are
-parallel on desktop; project showcases and career details take full width.
-At 680px and below, the grid and showcases stack in source order.
+The profile spans the page. Two large project covers each have their own
+model, description and actions. A narrower biography accompanies the career
+history. At 660px and below, the panels stack in reading order. Keep every
+project title and action visible without hovering.
 
 ## Elevation & Depth
 
-Use colored radial ambience and restrained shadows; links do not move
-on hover. Project details flip only on explicit button activation and
-switch instantly with reduced motion.
+Each illustration in `public/models` has two transparent, aligned WebP
+layers from an original 3D scene. Directional light, bevels and fixed shadows
+establish volume at rest. Pointer hover separates the profile along its
+axis, lifts tasks off the planning board and raises the industrial district
+above its streets. Keyboard focus inside each panel also highlights it.
+Reduced motion keeps both layers in their assembled position.
 
 ## Shapes
 
-Home panels use a 1.4rem radius; use smaller corners for nested figures,
-tags and buttons.
+Rounded outer plates, smaller action corners, a fine surface edge and a
+subtle drafting grid connect the three subjects. Use quieter reading
+surfaces for the résumé, articles and longer career history.
 
 ## Components
 
-Project titles, tags and links stay outside the flipping description.
-The button has a project-specific accessible label and aria-expanded;
-only the visible description is exposed to assistive technology.
-Resume and project links stay reachable without opening a card.
-The light/dark preference persists. The homepage and résumé share career
-history; do not introduce an alternate design selector.
+`AssemblyArt` owns the decorative layers and hides them from assistive
+technology. Project detail buttons switch the description in a reserved
+space and expose their state through `aria-expanded`. Only the current
+description is announced. Capacity links to its planner. Industrian opens
+its details in place. The résumé and homepage share career data. Preserve
+theme persistence and opt-in analytics.

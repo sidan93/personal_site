@@ -1,28 +1,20 @@
-import ThemeToggle from './ThemeToggle'
+import AssemblyArt from './AssemblyArt'
 
 export default function IntroCard() {
   return (
-    <header className="portfolio-panel profile-panel">
-      <div className="portfolio-row">
-        <p className="portfolio-kicker"><span aria-hidden="true" />Личное портфолио</p>
-        <ThemeToggle />
-      </div>
-      <div className="identity">
-        <span aria-hidden="true" className="identity-mark">АС</span>
-        <div>
-          <h1>Андрей Сидоров</h1>
-          <p>Технический руководитель</p>
+    <header className="profile-panel">
+      <div className="profile-copy">
+        <p className="eyebrow">Технический руководитель</p>
+        <h1>Андрей <strong>Сидоров</strong></h1>
+        <p className="profile-subtitle">Инженерные команды, архитектура<br />и внедрение ИИ в VK.</p>
+        <div className="profile-links" aria-label="Контакты">
+          <a className="profile-primary" href="/resume/">Резюме <span aria-hidden="true" className="arrow-up-right" /></a>
+          <a href="https://github.com/sidan93">GitHub</a>
+          <a href="https://t.me/absidorov">Telegram</a>
+          <a href="https://linkedin.com/in/absidorov">LinkedIn</a>
         </div>
       </div>
-      <ul className="portfolio-tags" aria-label="Направления">
-        <li>Инженерные команды</li><li>Архитектура</li><li>Внедрение ИИ</li>
-      </ul>
-      <div className="profile-links" aria-label="Контакты">
-        <a className="profile-primary" href="/resume/">Резюме <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/sidan93">GitHub</a>
-        <a href="https://t.me/absidorov">Telegram</a>
-        <a href="https://linkedin.com/in/absidorov">LinkedIn</a>
-      </div>
+      <AssemblyArt subject="assembly" />
     </header>
   )
 }

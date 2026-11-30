@@ -4,6 +4,7 @@ import ProjectsSection from '@/components/ProjectsSection'
 import ArticlesSection from '@/components/ArticlesSection'
 import ResumeSection from '@/components/ResumeSection'
 import ExperienceSection from '@/components/ExperienceSection'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export default function Home() {
   return (
@@ -12,15 +13,18 @@ export default function Home() {
         <a href="/" className="portfolio-wordmark" aria-label="Андрей Сидоров, главная">А<span>/</span>С</a>
         <nav aria-label="Разделы сайта">
           <a href="#projects-title">Проекты</a>
-          <a href="#experience">Опыт</a>
-          <a href="/resume/">Резюме</a>
+          <a href="#experience-title">Опыт</a>
+          <a href="#articles">Статьи</a>
         </nav>
+        <ThemeToggle />
       </div>
-      <div className="portfolio-grid">
-        <IntroCard />
+      <IntroCard />
+      <ProjectsSection />
+      <div className="career-band">
         <AboutCard />
-        <div className="portfolio-wide" id="projects"><ProjectsSection /></div>
-        <div className="portfolio-wide"><ExperienceSection /></div>
+        <ExperienceSection />
+      </div>
+      <div className="reading-band">
         <ArticlesSection />
         <ResumeSection />
       </div>
