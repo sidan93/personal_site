@@ -9,6 +9,7 @@ const inertFace: Record<string, string> = { inert: '' }
 
 export default function SlidingPanel({ variant, sides }: { variant: 'profile' | 'portfolio'; sides: [Side, Side] }) {
   const [active, setActive] = useState<number | null>(null)
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const [height, setHeight] = useState<number>()
   const faces = useRef<(HTMLDivElement | null)[]>([])
   const deck = useRef<HTMLDivElement>(null)
@@ -26,9 +27,9 @@ export default function SlidingPanel({ variant, sides }: { variant: 'profile' | 
       setDragOffset(undefined)
       const target = document.getElementById(window.location.hash.slice(1))
       const index = target ? faces.current.findIndex(face => face?.contains(target)) : -1
+      setAnchor(index >= 0 ? target : null)
       if (index >= 0) {
         setActive(index)
-        requestAnimationFrame(() => target?.scrollIntoView())
       } else {
         setActive(current => current ?? 0)
       }
@@ -37,6 +38,17 @@ export default function SlidingPanel({ variant, sides }: { variant: 'profile' | 
     window.addEventListener('hashchange', followHash)
     return () => window.removeEventListener('hashchange', followHash)
   }, [])
+
+  useEffect(() => {
+    if (!anchor || active === null || !faces.current[active]?.contains(anchor)) return
+    // The static page stacks both faces. Scroll after hydration places them side by side.
+    const frame = requestAnimationFrame(() => {
+      anchor.scrollIntoView({ block: 'start', inline: 'nearest' })
+      if (anchor.hasAttribute('tabindex')) anchor.focus({ preventScroll: true })
+      setAnchor(null)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [active, anchor])
 
   useEffect(() => {
     if (active === null || variant === 'profile') return

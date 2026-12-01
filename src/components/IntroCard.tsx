@@ -11,7 +11,6 @@ export default function IntroCard() {
       ]} />
       <div className="profile-footer">
         <nav className="profile-links" aria-label="Контакты">
-          <a className="profile-primary" href="/resume/">Резюме <span aria-hidden="true" className="arrow-up-right" /></a>
           <a href="https://github.com/sidan93">GitHub</a>
           <a href="https://t.me/absidorov">Telegram</a>
           <a href="https://linkedin.com/in/absidorov">LinkedIn</a>
