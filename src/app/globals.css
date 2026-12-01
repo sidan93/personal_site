@@ -324,45 +324,53 @@
 
 .portfolio-flip {
   --edge-width: clamp(2.75rem,4.5vw,3.75rem);
-  position: relative;
+  --slide-time: .5s;
   margin-top: clamp(1.6rem,3.6vw,3rem);
 }
 .portfolio-flip[data-side] {
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0,1fr) var(--edge-width);
-  padding-bottom: .5rem;
-}
-/* The exposed right and bottom edges belong to one backing sheet. */
-.portfolio-flip[data-side]::before {
-  content: '';
-  position: absolute;
-  inset: .65rem 0 0 .75rem;
-  border: 1px solid var(--profile-edge);
+  overflow: clip;
   border-radius: 1.35rem;
-  background: linear-gradient(95deg,var(--profile) 75%,color-mix(in srgb,var(--profile-light) 42%,var(--profile)));
-  box-shadow: var(--shadow), inset 0 1px rgb(255 255 255 / .16), inset 0 -3px rgb(0 0 0 / .12);
-  pointer-events: none;
+  background: var(--profile);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--profile-edge);
+}
+.portfolio-flip[data-side] .portfolio-scene { transition: height var(--slide-time) ease-in-out; }
+.portfolio-flip[data-side] .portfolio-sheet {
+  /* One track moves the two panels and their shared handle together. */
+  display: flex;
+  align-items: flex-start;
+  width: calc(100% - var(--edge-width));
+  height: 100%;
+  transition: transform var(--slide-time) ease-in-out;
+}
+.portfolio-flip[data-side="experience"] .portfolio-sheet { transform: translateX(-100%); }
+.portfolio-flip[data-side] .portfolio-sheet[data-dragging="true"] { transition: none; }
+.portfolio-flip[data-side] .portfolio-face { flex: 0 0 100%; min-width: 0; }
+.portfolio-flip[data-side] #experience-panel { order: 2; }
+.portfolio-face[aria-hidden="true"] { pointer-events: none; }
+.portfolio-face .projects-band { margin-top: 0; }
+.portfolio-flip:not([data-side]) .portfolio-face + .portfolio-face { margin-top: var(--gap); }
+.portfolio-flip[data-side] .projects-band {
+  padding: clamp(.65rem,1.5vw,1.35rem);
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 .portfolio-edge {
-  grid-area: 1 / 2;
-  z-index: 1;
-  margin-block: .65rem -.5rem;
+  order: 1;
+  flex: 0 0 var(--edge-width);
+  align-self: stretch;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding-block: clamp(1.25rem,3vw,2.4rem);
-  border-radius: 0 1.35rem 1.35rem 0;
   color: var(--accent);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-/* The narrow exposed lip along the bottom turns the same sheet. */
-.portfolio-edge::after {
-  content: '';
-  position: absolute;
-  inset: auto 1.35rem 0 1.75rem;
-  height: .5rem;
-}
+.portfolio-edge:active { cursor: grabbing; }
+.portfolio-edge:focus-visible { outline-offset: -4px; }
 .portfolio-edge span {
   position: sticky;
   top: 1.5rem;
@@ -374,37 +382,8 @@
 }
 .portfolio-edge span::before {
   content: '';
-  width: .9rem;
-  height: .45rem;
-  border-block: 1px solid currentColor;
+  width: .4rem;
+  height: 1rem;
+  border-inline: 1px solid currentColor;
   opacity: .65;
 }
-.portfolio-edge:focus-visible { outline-offset: -4px; }
-.portfolio-viewport {
-  --bleed: clamp(.85rem,2vw,1.5rem);
-  grid-area: 1 / 1;
-  min-width: 0;
-  position: relative;
-  padding: 1.5rem var(--bleed); margin: -1.5rem calc(-1 * var(--bleed)); overflow: clip;
-}
-.portfolio-face .projects-band { margin-top: 0; }
-.portfolio-flip[data-side] .projects-band {
-  padding: clamp(.65rem,1.5vw,1.35rem);
-  border: 1px solid var(--border);
-  border-radius: 1.35rem;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-.portfolio-flip:not([data-side]) .portfolio-face + .portfolio-face { margin-top: var(--gap); }
-.portfolio-flip[data-side] .portfolio-scene {
-  perspective: 2200px; perspective-origin: 50% 14rem; transition: height .55s ease-in-out;
-}
-.portfolio-sheet { position: relative; transform-style: preserve-3d; transition: transform .55s ease-in-out; }
-.portfolio-flip[data-side="experience"] .portfolio-sheet { transform: rotateY(-180deg); }
-.portfolio-flip[data-side] .portfolio-face:nth-child(2) { transform: rotateY(180deg); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portfolio-flip[data-side="projects"]:has(.portfolio-edge:hover) .portfolio-sheet { transform: rotateY(-1.75deg); }
-  .portfolio-flip[data-side="experience"]:has(.portfolio-edge:hover) .portfolio-sheet { transform: rotateY(-178.25deg); }
-}
-.portfolio-face { backface-visibility: hidden; }
-.portfolio-face[aria-hidden="true"] { position: absolute; inset: 0 0 auto; pointer-events: none; }
