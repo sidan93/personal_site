@@ -1,6 +1,5 @@
 import IntroCard from '@/components/IntroCard'
-import AboutCard from '@/components/AboutCard'
-import PortfolioFlip from '@/components/PortfolioFlip'
+import SlidingPanel from '@/components/SlidingPanel'
 import ProjectsSection from '@/components/ProjectsSection'
 import ArticlesSection from '@/components/ArticlesSection'
 import ExperienceSection from '@/components/ExperienceSection'
@@ -9,11 +8,11 @@ export default function Home() {
   return (
     <main className="portfolio-shell">
       <IntroCard />
-      <PortfolioFlip projects={<ProjectsSection />} experience={<ExperienceSection variant="portfolio" />} />
-      <div className="career-band">
-        <AboutCard />
-        <ArticlesSection />
-      </div>
+      <SlidingPanel variant="portfolio" sides={[
+        { id: 'projects', label: 'Проекты', action: 'Вернуться к проектам', content: <ProjectsSection /> },
+        { id: 'experience', label: 'Опыт работы', action: 'Показать опыт работы', content: <ExperienceSection variant="portfolio" /> },
+      ]} />
+      <ArticlesSection />
     </main>
   )
 }
