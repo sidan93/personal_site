@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 const sides = [
   { id: 'projects', label: 'Проекты' },
-  { id: 'experience', label: 'Работа' },
+  { id: 'experience', label: 'Опыт работы' },
 ]
 
 // React 18 emits the native inert attribute when its value is an empty string.
@@ -14,7 +14,8 @@ export default function PortfolioFlip({ projects, experience }: { projects: Reac
   const [active, setActive] = useState<number | null>(null)
   const [height, setHeight] = useState<number>()
   const faces = useRef<(HTMLDivElement | null)[]>([])
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const deck = useRef<HTMLDivElement>(null)
+  const next = active === 1 ? 0 : 1
 
   useEffect(() => {
     // Preserve existing links to sections and headings, including direct visits.
@@ -44,43 +45,27 @@ export default function PortfolioFlip({ projects, experience }: { projects: Reac
     return () => observer.disconnect()
   }, [active])
 
-  function select(index: number) {
-    setActive(index)
+  function turnPage() {
+    // A turn from further down the sheet should open the next side at its heading.
+    const sheet = deck.current
+    if (sheet && sheet.getBoundingClientRect().top < 0) {
+      sheet.scrollIntoView({ block: 'start' })
+    }
+    setActive(next)
     const target = document.getElementById(window.location.hash.slice(1))
     if (target && faces.current.some(face => face?.contains(target))) {
-      window.history.replaceState(window.history.state, '', '#' + sides[index].id)
+      window.history.replaceState(window.history.state, '', '#' + sides[next].id)
     }
-  }
-
-  function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number
-    switch (event.key) {
-      case 'ArrowLeft':
-      case 'ArrowRight': next = 1 - index; break
-      case 'Home': next = 0; break
-      case 'End': next = 1; break
-      default: return
-    }
-    event.preventDefault()
-    select(next)
-    tabs.current[next]?.focus()
   }
 
   return (
-    <div className="portfolio-flip" data-side={active === null ? undefined : sides[active].id}>
+    <div ref={deck} className="portfolio-flip" data-side={active === null ? undefined : sides[active].id}>
       {active !== null && (
-        <div className="portfolio-tabs" role="tablist" aria-label="Раздел портфолио">
-          {sides.map(({ id, label }, index) => (
-            <button key={id} id={id + '-tab'} type="button" role="tab"
-              className={index === active ? 'project-link' : 'flip-trigger'}
-              ref={el => { tabs.current[index] = el }}
-              aria-controls={id + '-panel'} aria-selected={index === active}
-              tabIndex={index === active ? 0 : -1}
-              onClick={() => select(index)} onKeyDown={event => onTabKey(event, index)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        <button type="button" className="portfolio-edge"
+          aria-label={next === 1 ? 'Показать опыт работы' : 'Вернуться к проектам'}
+          aria-controls={sides[next].id + '-panel'} onClick={turnPage}>
+          <span>{sides[next].label}</span>
+        </button>
       )}
       <div className="portfolio-viewport">
         <div className="portfolio-scene" style={{ height }}>
@@ -89,8 +74,6 @@ export default function PortfolioFlip({ projects, experience }: { projects: Reac
               const inactive = active !== null && active !== index
               return (
                 <div key={id} id={id + '-panel'} className="portfolio-face"
-                  role={active === null ? undefined : 'tabpanel'}
-                  aria-labelledby={active === null ? undefined : id + '-tab'}
                   aria-hidden={inactive} {...(inactive ? inertFace : {})}
                   ref={el => { faces.current[index] = el }}>
                   {index === 0 ? projects : experience}
