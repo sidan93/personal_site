@@ -321,3 +321,23 @@
 @media (max-width: 660px) {
   .profile-copy > .eyebrow { padding-inline-end: 3.2rem; min-height: 1.5rem; }
 }
+
+.portfolio-flip { margin-top: clamp(1.6rem,3.6vw,3rem); }
+.portfolio-tabs {
+  --panel-ink: var(--accent);
+  display: flex; justify-content: flex-end; gap: .45rem; margin-bottom: .8rem;
+}
+.portfolio-viewport {
+  --bleed: clamp(.85rem,2vw,1.5rem);
+  padding: 1.5rem var(--bleed); margin: -1.5rem calc(-1 * var(--bleed)); overflow: clip;
+}
+.portfolio-face .projects-band { margin-top: 0; }
+.portfolio-flip:not([data-side]) .portfolio-face + .portfolio-face { margin-top: var(--gap); }
+.portfolio-flip[data-side] .portfolio-scene {
+  perspective: 2200px; perspective-origin: 50% 14rem; transition: height .55s ease-in-out;
+}
+.portfolio-sheet { position: relative; transform-style: preserve-3d; transition: transform .55s ease-in-out; }
+.portfolio-flip[data-side="experience"] .portfolio-sheet,
+.portfolio-flip[data-side] .portfolio-face:nth-child(2) { transform: rotateY(180deg); }
+.portfolio-face { backface-visibility: hidden; }
+.portfolio-face[aria-hidden="true"] { position: absolute; inset: 0 0 auto; pointer-events: none; }
