@@ -11,7 +11,7 @@ export default function Home() {
       <ProjectsSection />
       <div className="career-band">
         <AboutCard />
-        <ExperienceSection />
+        <ExperienceSection variant="portfolio" />
       </div>
       <div className="reading-band">
         <ArticlesSection />

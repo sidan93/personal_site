@@ -32,3 +32,18 @@ export const experience = [
     ],
   },
 ]
+
+const portfolioHighlights: Record<string, { label: string; text?: string }> = {
+  '2025 · Перестроил поставку в юните': {
+    label: '2025 · Перестроил поставку в кластере',
+    text: 'Выстроил общий процесс для продуктовых и инженерных команд кластера: от отбора задач до планирования релизов. Сократил время вывода изменений к пользователям.',
+  },
+  '2026 · Внедрил ИИ в работу того же юнита': {
+    label: '2026 · Внедрил ИИ в работу кластера',
+  },
+}
+
+export const portfolioExperience = experience.map(job => ({
+  ...job,
+  highlights: job.highlights.map(highlight => ({ ...highlight, ...portfolioHighlights[highlight.label] })),
+}))
