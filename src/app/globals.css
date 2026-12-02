@@ -90,9 +90,9 @@
   content: ''; position: absolute; pointer-events: none; inset: 0;
   border-radius: inherit; box-shadow: inset 0 1px rgb(255 255 255 / .16), inset 0 -3px rgb(0 0 0 / .10);
 }
-.profile-cover { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); height: 100%; }
+.profile-cover { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
 .profile-story {
-  height: 100%; display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: center;
   padding: clamp(1.4rem,3.8vw,3.35rem);
 }
 .profile-story h2 { font: 600 clamp(2.2rem,4.7vw,4rem)/1 var(--font-onest), sans-serif; letter-spacing: -.05em; margin: .8rem 0 1rem; }
@@ -104,14 +104,14 @@
   padding: .65rem clamp(1rem,3.8vw,3.35rem); border-top: 1px solid var(--profile-edge);
 }
 .profile-footer .theme-control { flex: none; }
-.profile-copy { position: relative; z-index: 2; padding: clamp(1.65rem,3.8vw,3.35rem); padding-right: 0; }
+.profile-copy { position: relative; z-index: 2; align-self: center; padding: clamp(1.65rem,3.2vw,2.7rem); padding-right: 0; }
 .eyebrow {
   display: flex; align-items: center; gap: .6rem; color: var(--panel-ink,var(--accent));
   font: 500 .69rem/1.5 var(--font-jetbrains), monospace; text-transform: uppercase; letter-spacing: .09em;
 }
 .eyebrow::before { content: ''; flex: 0 0 1.35rem; height: 2px; background: currentColor; }
 .profile-copy h1 {
-  font: 450 clamp(4rem,6.8vw,6.2rem)/.91 var(--font-onest), sans-serif;
+  font: 450 clamp(3.3rem,5.8vw,5.15rem)/.94 var(--font-onest), sans-serif;
   letter-spacing: -.072em; margin: 1.4rem 0 1.2rem;
 }
 .profile-copy h1 strong { display: block; font-weight: 650; }
@@ -319,7 +319,25 @@
 .material-list { display: grid; gap: .68rem; }
 .draft-card-description { margin-top: .32rem; color: var(--text-muted); line-height: 1.4; font-size: .88rem; }
 
-.portfolio-shell > .profile-panel { margin-top: clamp(.85rem, 2.2vw, 1.85rem); }
+.portfolio-shell > .profile-panel { margin: clamp(.85rem, 2.2vw, 1.85rem) auto 0; }
+
+@media (min-width: 800px) {
+  .portfolio-shell > .profile-panel { width: 86%; }
+  .profile-cover { min-height: clamp(17rem, 28vw, 22rem); }
+}
+@keyframes profile-unfold {
+  from { width: 86%; }
+  to { width: 100%; }
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 320px) {
+  @media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .portfolio-shell > .profile-panel {
+      animation: profile-unfold 1ms cubic-bezier(.22, .65, .28, 1) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 320px;
+    }
+  }
+}
 
 .sliding-panel {
   --edge-width: clamp(2.75rem,4.5vw,3.75rem);
@@ -334,7 +352,7 @@
   background: var(--profile);
   box-shadow: var(--shadow), inset 0 0 0 1px var(--profile-edge);
 }
-.portfolio-flip[data-side] .portfolio-scene { transition: height var(--slide-time) ease-in-out; }
+.sliding-panel[data-side] .portfolio-scene { transition: height var(--slide-time) ease-in-out; }
 .sliding-panel[data-side] .portfolio-sheet {
   /* One track moves the two panels and their shared handle together. */
   display: flex;
@@ -348,7 +366,7 @@
 .sliding-panel[data-side] .portfolio-face { flex: 0 0 100%; min-width: 0; }
 .sliding-panel[data-side] .portfolio-face:last-child { order: 2; }
 .profile-flip { overflow: clip; }
-.profile-flip[data-side] .portfolio-sheet { height: auto; align-items: stretch; touch-action: pan-y pinch-zoom; }
+.profile-flip[data-side] .portfolio-sheet { touch-action: pan-y pinch-zoom; }
 .profile-flip .portfolio-edge {
   align-items: center;
   border-inline: 1px solid var(--profile-edge);

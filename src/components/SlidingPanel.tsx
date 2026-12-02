@@ -51,7 +51,7 @@ export default function SlidingPanel({ variant, sides }: { variant: 'profile' | 
   }, [active, anchor])
 
   useEffect(() => {
-    if (active === null || variant === 'profile') return
+    if (active === null) return
     const face = faces.current[active]
     if (!face) return
     const measure = () => setHeight(face.offsetHeight)
@@ -59,7 +59,7 @@ export default function SlidingPanel({ variant, sides }: { variant: 'profile' | 
     const observer = new ResizeObserver(measure)
     observer.observe(face)
     return () => observer.disconnect()
-  }, [active, variant])
+  }, [active])
 
   function turnPage() {
     // A turn from further down the sheet should open the next side at its heading.
