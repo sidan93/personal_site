@@ -2,6 +2,14 @@ import Link from 'next/link'
 
 const materials = [
   {
+    id: 'engineering-delivery-methodology',
+    kind: 'Статья',
+    meta: 'Инженерная производительность',
+    title: 'Как измерять объём и глубину инженерной работы',
+    description: 'Как оценить объём поставленных изменений и глубину их проработки по материалам инициатив, а не по числу задач.',
+    href: '/notes/engineering-delivery-methodology/',
+  },
+  {
     id: 'draft-title',
     kind: 'Черновик',
     meta: 'Планирование разработки',
